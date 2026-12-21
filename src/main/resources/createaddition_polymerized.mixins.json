@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "dev.createaddition.polymerized.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "CAHandshakeMixin",
+    "EnergyNetworkPayloadMixin",
+    "TimeRemainingPayloadMixin",
+    "PolymerGogglesContentMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

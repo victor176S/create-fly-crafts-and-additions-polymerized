@@ -1,0 +1,53 @@
+plugins {
+    id "net.fabricmc.fabric-loom" version "${loom_version}"
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+repositories {
+    mavenCentral()
+    maven { url = "https://maven.nucleoid.xyz" }   // Polymer
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+
+    compileOnly "eu.pb4:polymer-core:${project.polymer_version}"
+    compileOnly "eu.pb4:polymer-resource-pack:${project.polymer_version}"
+    compileOnly "eu.pb4:polymer-blocks:${project.polymer_version}"
+    compileOnly "eu.pb4:polymer-virtual-entity:${project.polymer_version}"
+
+    // Put the jars listed in libs/README.txt here. They are compile-only: this patch
+    // reaches Create Additions by registry id and by a string-targeted mixin, so it
+    // never links against its classes.
+    compileOnly fileTree(dir: "libs", include: "*.jar")
+}
+
+processResources {
+    inputs.property "version", project.version
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+    options.encoding = "UTF-8"   // the sources contain symbols such as the lightning bolt in the energy tooltips
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+    withSourcesJar()
+}
+
+jar {
+    from("LICENSE")
+}

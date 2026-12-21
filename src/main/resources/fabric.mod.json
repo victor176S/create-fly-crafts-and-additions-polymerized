@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "createaddition_polymerized",
+  "version": "${version}",
+  "name": "Polymer Patch: Create Fly Crafts & Additions",
+  "description": "Server-side patch that lets vanilla and Create-only clients play on a server running Create Fly: Crafts & Additions, via Create Polymerized.",
+  "license": "MIT",
+  "environment": "server",
+  "entrypoints": {
+    "main": [
+      "dev.createaddition.polymerized.CreateAdditionPolymerized"
+    ]
+  },
+  "mixins": [
+    "createaddition_polymerized.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": ">=26.3- <26.4-",
+    "java": ">=25",
+    "fabric-api": "*",
+    "polymer-core": ">=0.18.7+26.3",
+    "polymer-resource-pack": ">=0.18.7+26.3",
+    "polymer-blocks": ">=0.18.7+26.3",
+    "polymer-virtual-entity": ">=0.18.7+26.3",
+    "createpoly": ">=0.1.3-compat.1",
+    "createaddition": "*"
+  }
+}
